@@ -6,5 +6,5 @@ export type User = {
 
 export const defaultUser: User = {
   uuid: crypto.randomUUID(),
-  name: 'Kalle',
+  name: 'Katja',
 };

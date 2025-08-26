@@ -10,15 +10,30 @@
 
   --primary-color: crimson;
   --primary-color-light: #f08f9b;
+  --secondary-color: #6c6c6c;
+  --border-color: #dedede;
 }
 
 * {
   margin: 0;
+  padding: 0;
   box-sizing: border-box;
+}
+
+ul {
+  list-style: none;
 }
 
 img {
   max-width: 100%;
+}
+
+button {
+  display: inline-flex;
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
 }
 
 .container {

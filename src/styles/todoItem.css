@@ -1,0 +1,44 @@
+.todo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.875rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.todo-item__meta {
+  font-size: 0.75rem;
+  color: var(--secondary-color);
+}
+
+.todo-item__body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.todo-item__info {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.todo-item__ctrls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.todo-item__ctrls button {
+  padding: 0.25rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.todo-item__ctrls button:hover {
+  border-color: var(--border-color);
+}
+
+.todo-item__ctrls span {
+  font-size: 1rem;
+  color: var(--secondary-color);
+}
