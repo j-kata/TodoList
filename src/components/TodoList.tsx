@@ -15,7 +15,7 @@ const TodoList = ({ todos, onEdit, onDelete }: TodoListProps) => {
           key={todo.uuid}
           item={todo}
           onEdit={onEdit}
-          onDelete={onDelete}
+          onDelete={() => onDelete(todo.uuid)}
         />
       ))}
     </ul>

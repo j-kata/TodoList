@@ -3,6 +3,7 @@ import IconButton from './IconButton';
 
 interface TodoItemViewProps {
   item: Todo;
+  labelFor: string;
   editable: boolean;
   onEdit: () => void;
   onDelete: () => void;
@@ -10,13 +11,14 @@ interface TodoItemViewProps {
 
 const TodoItemView = ({
   item,
+  labelFor,
   editable,
   onEdit,
   onDelete,
 }: TodoItemViewProps) => {
   return (
     <>
-      <label htmlFor={`${item.uuid}_completed`}>{item.title}</label>
+      <label htmlFor={labelFor}>{item.title}</label>
       {editable && (
         <div className='todo-item__ctrls'>
           <IconButton icon='edit' onClick={onEdit} />

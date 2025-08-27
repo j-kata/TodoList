@@ -19,6 +19,7 @@
 
 .todo-item__body label {
   flex: 1;
+  color: #4c4c4c;
 }
 
 .todo-item__form {
@@ -49,4 +50,12 @@
 .todo-item__ctrls span {
   font-size: 1rem;
   color: var(--secondary-color);
+}
+
+.todo-item--editable .todo-item__meta {
+  color: var(--primary-color);
+}
+
+.todo-item--editable .todo-item__body label {
+  color: black;
 }

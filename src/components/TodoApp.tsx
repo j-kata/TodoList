@@ -12,13 +12,13 @@ const TodoApp = () => {
     if (todo.userName !== user.name) return;
 
     const nextTodos = todos.map((item) =>
-      item.uuid == todo.uuid ? todo : item
+      item.uuid === todo.uuid ? todo : item
     );
     setTodos(nextTodos);
   }
 
   function handleDelete(uuid: string) {
-    const nextTodos = todos.filter((todo) => todo.uuid !== uuid);
+    const nextTodos = todos.filter((item) => item.uuid !== uuid);
     setTodos(nextTodos);
   }
 

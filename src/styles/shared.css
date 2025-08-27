@@ -27,6 +27,14 @@ ul {
 img {
   max-width: 100%;
 }
+input[type='checkbox']:disabled {
+  opacity: 80%;
+}
+
+input[type='checkbox']:not(:disabled),
+input[type='checkbox']:not(:disabled) ~ label {
+  cursor: pointer;
+}
 
 button {
   display: inline-flex;

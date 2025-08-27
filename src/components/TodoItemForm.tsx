@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { Todo } from '../types/Todo';
-import type { User } from '../types/User';
 import IconButton from './IconButton';
 
 interface TodoItemFormInterface {
