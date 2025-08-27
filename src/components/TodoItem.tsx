@@ -3,6 +3,7 @@ import type { Todo } from '../types/Todo';
 import type { User } from '../types/User';
 import TodoItemForm from './TodoItemForm';
 import Checkbox from './Checkbox';
+import TodoItemView from './TodoItemView';
 
 interface TodoItemInterface {
   user: User;
@@ -43,19 +44,12 @@ const TodoItem = ({ user, item, onEdit, onDelete }: TodoItemInterface) => {
             onCancel={() => setIsEdited(false)}
           />
         ) : (
-          <>
-            <label htmlFor={`${item.uuid}_completed`}>{item.title}</label>
-            {hasRight && (
-              <div className='todo-item__ctrls'>
-                <button type='button' onClick={() => setIsEdited(true)}>
-                  <span className='material-symbols-outlined'>edit</span>
-                </button>
-                <button type='button' onClick={() => onDelete(item.uuid)}>
-                  <span className='material-symbols-outlined'>delete</span>
-                </button>
-              </div>
-            )}
-          </>
+          <TodoItemView
+            item={item}
+            editable={hasRight}
+            onEdit={() => setIsEdited(true)}
+            onDelete={() => onDelete(item.uuid)}
+          />
         )}
       </div>
     </li>
