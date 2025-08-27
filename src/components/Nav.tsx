@@ -1,10 +1,8 @@
-import type { User } from '../types/User';
+import useUser from '../hooks/useUser';
 
-interface NavProps {
-  user: User;
-}
+const Nav = () => {
+  const { user } = useUser();
 
-const Nav = ({ user }: NavProps) => {
   return (
     <nav className='nav'>
       <div className='container'>

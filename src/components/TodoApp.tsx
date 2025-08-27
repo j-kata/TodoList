@@ -1,14 +1,11 @@
 import { useState } from 'react';
-import type { User } from '../types/User';
 import TodoList from './TodoList';
 import type { Todo } from '../types/Todo';
 import { todos as data } from '../data/todos';
+import useUser from '../hooks/useUser';
 
-interface TodoListProps {
-  user: User;
-}
-
-const TodoApp = ({ user }: TodoListProps) => {
+const TodoApp = () => {
+  const { user } = useUser();
   const [todos, setTodos] = useState<Todo[]>(data);
 
   function handleEdit(todo: Todo) {
@@ -27,12 +24,7 @@ const TodoApp = ({ user }: TodoListProps) => {
 
   return (
     <div className='container'>
-      <TodoList
-        user={user}
-        todos={todos}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-      />
+      <TodoList todos={todos} onEdit={handleEdit} onDelete={handleDelete} />
     </div>
   );
 };

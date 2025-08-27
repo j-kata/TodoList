@@ -1,18 +1,19 @@
 import { useState } from 'react';
 import type { Todo } from '../types/Todo';
-import type { User } from '../types/User';
 import TodoItemForm from './TodoItemForm';
 import Checkbox from './Checkbox';
 import TodoItemView from './TodoItemView';
+import useUser from '../hooks/useUser';
 
 interface TodoItemInterface {
-  user: User;
   item: Todo;
   onEdit: (item: Todo) => void;
   onDelete: (uuid: string) => void;
 }
-const TodoItem = ({ user, item, onEdit, onDelete }: TodoItemInterface) => {
+const TodoItem = ({ item, onEdit, onDelete }: TodoItemInterface) => {
   const [isEdited, setIsEdited] = useState<boolean>(false);
+  const { user } = useUser();
+
   const hasRight = user.name == item.userName;
 
   function handleTitleChanged(title: string) {
