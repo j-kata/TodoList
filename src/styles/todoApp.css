@@ -1,0 +1,11 @@
+.todo-app {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.todo-app__form {
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--border-color);
+}

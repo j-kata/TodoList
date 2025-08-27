@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { Todo } from '../types/Todo';
-import TodoItemForm from './TodoItemForm';
 import Checkbox from './Checkbox';
-import TodoItemView from './TodoItemView';
+import TodoLabel from './TodoLabel';
 import useUser from '../hooks/useUser';
+import TodoForm from './TodoForm';
 
 interface TodoItemProps {
   item: Todo;
@@ -40,13 +40,14 @@ const TodoItem = ({ item, onEdit, onDelete }: TodoItemProps) => {
           onChange={handleCheckedChanged}
         />
         {isEdited ? (
-          <TodoItemForm
-            item={item}
+          <TodoForm
+            mode='edit'
+            initialTitle={item.title}
             onSubmit={handleTitleChanged}
             onCancel={() => setIsEdited(false)}
           />
         ) : (
-          <TodoItemView
+          <TodoLabel
             item={item}
             labelFor={checkId}
             editable={hasRight}

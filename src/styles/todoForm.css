@@ -1,0 +1,11 @@
+.todo-form {
+  display: flex;
+  flex: 1;
+  gap: 0.5rem;
+}
+
+.todo-form input {
+  flex: 1;
+  padding: 0.25rem;
+  font-size: 0.875rem;
+}

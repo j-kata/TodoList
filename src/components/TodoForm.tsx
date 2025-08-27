@@ -1,0 +1,52 @@
+import { useState } from 'react';
+import Button from './Button';
+
+interface TodoFormProps {
+  mode: 'add' | 'edit';
+  initialTitle?: string;
+  onSubmit: (title: string) => void;
+  onCancel?: () => void;
+}
+
+const TodoForm = ({
+  mode,
+  initialTitle = '',
+  onSubmit,
+  onCancel,
+}: TodoFormProps) => {
+  const [draft, setDraft] = useState<string>(initialTitle);
+  const isDisabled = draft?.length == 0;
+
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setDraft(e.target.value);
+  }
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (isDisabled) return;
+
+    onSubmit(draft);
+    setDraft('');
+  }
+
+  return (
+    <form className='todo-form' onSubmit={handleSubmit}>
+      <input type='text' value={draft} onChange={handleChange} />
+      {mode == 'add' ? (
+        <Button
+          type='submit'
+          text='Add'
+          disabled={isDisabled}
+          className='btn--primary'
+        />
+      ) : (
+        <div className='btn-group'>
+          <Button icon='check' type='submit' disabled={isDisabled} />
+          <Button icon='cancel' onClick={onCancel} />
+        </div>
+      )}
+    </form>
+  );
+};
+
+export default TodoForm;

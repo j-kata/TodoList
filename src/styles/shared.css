@@ -44,6 +44,10 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+}
+
 .container {
   max-width: 1024px;
   margin: 0 auto;

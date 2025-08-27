@@ -1,5 +1,5 @@
 import type { Todo } from '../types/Todo';
-import IconButton from './IconButton';
+import Button from './Button';
 
 interface TodoItemViewProps {
   item: Todo;
@@ -9,7 +9,7 @@ interface TodoItemViewProps {
   onDelete: () => void;
 }
 
-const TodoItemView = ({
+const TodoLabel = ({
   item,
   labelFor,
   editable,
@@ -20,13 +20,13 @@ const TodoItemView = ({
     <>
       <label htmlFor={labelFor}>{item.title}</label>
       {editable && (
-        <div className='todo-item__ctrls'>
-          <IconButton icon='edit' onClick={onEdit} />
-          <IconButton icon='delete' onClick={onDelete} />
+        <div className='btn-group'>
+          <Button icon='edit' onClick={onEdit} />
+          <Button icon='delete' onClick={onDelete} />
         </div>
       )}
     </>
   );
 };
 
-export default TodoItemView;
+export default TodoLabel;
