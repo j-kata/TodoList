@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Todo } from '../types/Todo';
 import type { User } from '../types/User';
 import TodoItemForm from './TodoItemForm';
+import Checkbox from './Checkbox';
 
 interface TodoItemInterface {
   user: User;
@@ -13,9 +14,13 @@ const TodoItem = ({ user, item, onEdit, onDelete }: TodoItemInterface) => {
   const [isEdited, setIsEdited] = useState<boolean>(false);
   const hasRight = user.name == item.userName;
 
-  function handleTitleSubmit(title: string) {
+  function handleTitleChanged(title: string) {
     onEdit({ ...item, title });
     setIsEdited(false);
+  }
+
+  function handleCheckedChanged(completed: boolean) {
+    onEdit({ ...item, completed });
   }
 
   return (
@@ -24,17 +29,17 @@ const TodoItem = ({ user, item, onEdit, onDelete }: TodoItemInterface) => {
         {item.userName} | {new Date(item.date).toLocaleDateString('sv-SE')}
       </span>
       <div className='todo-item__body'>
-        <input
-          type='checkbox'
+        <Checkbox
           name='completed'
           id={`${item.uuid}_completed`}
           checked={item.completed}
-          readOnly={!hasRight}
+          disabled={!hasRight}
+          onChange={handleCheckedChanged}
         />
         {isEdited ? (
           <TodoItemForm
             item={item}
-            onSubmit={handleTitleSubmit}
+            onSubmit={handleTitleChanged}
             onCancel={() => setIsEdited(false)}
           />
         ) : (

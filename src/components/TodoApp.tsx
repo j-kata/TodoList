@@ -12,6 +12,8 @@ const TodoApp = ({ user }: TodoListProps) => {
   const [todos, setTodos] = useState<Todo[]>(data);
 
   function handleEdit(todo: Todo) {
+    if (todo.userName !== user.name) return;
+
     const nextTodos = todos.map((item) =>
       item.uuid == todo.uuid ? todo : item
     );
