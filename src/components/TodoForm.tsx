@@ -31,7 +31,7 @@ const TodoForm = ({
 
   return (
     <form className='todo-form' onSubmit={handleSubmit}>
-      <input type='text' value={draft} onChange={handleChange} />
+      <input type='text' value={draft} onChange={handleChange} autoFocus />
       {mode == 'add' ? (
         <Button
           type='submit'

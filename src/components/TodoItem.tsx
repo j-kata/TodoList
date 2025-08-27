@@ -1,21 +1,30 @@
 import { useState } from 'react';
 import type { Todo } from '../types/Todo';
-import Checkbox from './Checkbox';
-import TodoLabel from './TodoLabel';
+import TodoItemView from './TodoItemView';
 import useUser from '../hooks/useUser';
-import TodoForm from './TodoForm';
+import TodoItemEdit from './TodoItemEdit';
+import type { Direction } from '../types/Direction';
 
 interface TodoItemProps {
   item: Todo;
+  index: number;
+  total: number;
   onEdit: (item: Todo) => void;
   onDelete: () => void;
+  onMove: (dir: Direction) => void;
 }
-const TodoItem = ({ item, onEdit, onDelete }: TodoItemProps) => {
+const TodoItem = ({
+  item,
+  index,
+  total,
+  onEdit,
+  onDelete,
+  onMove,
+}: TodoItemProps) => {
   const [isEdited, setIsEdited] = useState<boolean>(false);
   const { user } = useUser();
 
   const hasRight = user.name === item.userName;
-  const checkId = `${item.uuid}_completed`;
 
   function handleTitleChanged(title: string) {
     onEdit({ ...item, title });
@@ -32,27 +41,23 @@ const TodoItem = ({ item, onEdit, onDelete }: TodoItemProps) => {
         {item.userName} | {new Date(item.date).toLocaleDateString('sv-SE')}
       </span>
       <div className='todo-item__body'>
-        <Checkbox
-          name='completed'
-          id={checkId}
-          checked={item.completed}
-          disabled={!hasRight}
-          onChange={handleCheckedChanged}
-        />
         {isEdited ? (
-          <TodoForm
-            mode='edit'
-            initialTitle={item.title}
+          <TodoItemEdit
+            item={item}
+            onCheck={handleCheckedChanged}
             onSubmit={handleTitleChanged}
             onCancel={() => setIsEdited(false)}
           />
         ) : (
-          <TodoLabel
+          <TodoItemView
             item={item}
-            labelFor={checkId}
+            index={index}
+            total={total}
             editable={hasRight}
+            onCheck={handleCheckedChanged}
             onEdit={() => setIsEdited(true)}
             onDelete={onDelete}
+            onMove={onMove}
           />
         )}
       </div>
