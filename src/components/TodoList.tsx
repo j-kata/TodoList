@@ -1,4 +1,4 @@
-import type { Direction } from '../types/Direction';
+import type { Direction } from '../types/Constants';
 import type { Todo } from '../types/Todo';
 import TodoItem from './TodoItem';
 

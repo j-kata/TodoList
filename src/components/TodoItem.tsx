@@ -3,7 +3,7 @@ import type { Todo } from '../types/Todo';
 import TodoItemView from './TodoItemView';
 import useUser from '../hooks/useUser';
 import TodoItemEdit from './TodoItemEdit';
-import type { Direction } from '../types/Direction';
+import type { Direction } from '../types/Constants';
 
 interface TodoItemProps {
   item: Todo;

@@ -1,3 +1,4 @@
+import { Mode } from '../types/Constants';
 import type { Todo } from '../types/Todo';
 import Checkbox from './Checkbox';
 import TodoForm from './TodoForm';
@@ -24,7 +25,7 @@ const TodoItemEdit = ({
         onChange={onCheck}
       />
       <TodoForm
-        mode='edit'
+        mode={Mode.EDIT}
         initialTitle={item.title}
         onSubmit={onSubmit}
         onCancel={onCancel}

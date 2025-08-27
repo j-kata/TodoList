@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import Button from './Button';
+import { Mode } from '../types/Constants';
 
 interface TodoFormProps {
-  mode: 'add' | 'edit';
+  mode: Mode;
   initialTitle?: string;
   onSubmit: (title: string) => void;
   onCancel?: () => void;
@@ -32,7 +33,7 @@ const TodoForm = ({
   return (
     <form className='todo-form' onSubmit={handleSubmit}>
       <input type='text' value={draft} onChange={handleChange} autoFocus />
-      {mode == 'add' ? (
+      {mode == Mode.ADD ? (
         <Button
           type='submit'
           text='Add'

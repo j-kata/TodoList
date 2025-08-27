@@ -1,4 +1,4 @@
-import { Direction } from '../types/Direction';
+import { Direction } from '../types/Constants';
 import type { Todo } from '../types/Todo';
 import Button from './Button';
 import Checkbox from './Checkbox';

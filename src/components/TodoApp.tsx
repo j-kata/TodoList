@@ -4,7 +4,7 @@ import type { Todo } from '../types/Todo';
 import { todos as data } from '../data/todos';
 import useUser from '../hooks/useUser';
 import TodoForm from './TodoForm';
-import { Direction } from '../types/Direction';
+import { Direction, Mode } from '../types/Constants';
 import { swapElements } from '../utils/utils';
 
 const TodoApp = () => {
@@ -50,7 +50,7 @@ const TodoApp = () => {
   return (
     <div className='todo-app container'>
       <div className='todo-app__form'>
-        <TodoForm mode='add' onSubmit={handleSubmit} />
+        <TodoForm mode={Mode.ADD} onSubmit={handleSubmit} />
       </div>
       <TodoList
         todos={todos}

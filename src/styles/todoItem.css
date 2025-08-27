@@ -21,7 +21,7 @@
 .todo-item__body label {
   flex: 1;
   font-size: 0.875rem;
-  color: #4c4c4c;
+  color: #6f6f6f;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
