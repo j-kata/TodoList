@@ -1,10 +1,3 @@
-const Direction = {
-  UP: 'UP',
-  DOWN: 'DOWN',
-} as const;
-
-type Direction = (typeof Direction)[keyof typeof Direction];
-
 const Mode = {
   ADD: 'ADD',
   EDIT: 'EDIT',
@@ -12,4 +5,14 @@ const Mode = {
 
 type Mode = (typeof Mode)[keyof typeof Mode];
 
-export { Direction, Mode };
+const Action = {
+  ADD: 'ADD',
+  EDIT: 'EDIT',
+  DELETE: 'DELETE',
+  MOVE_UP: 'MOVE_UP',
+  MOVE_DOWN: 'MOVE_DOWN',
+} as const;
+
+type Action = (typeof Action)[keyof typeof Action];
+
+export { Action, Mode };

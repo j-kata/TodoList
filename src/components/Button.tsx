@@ -12,7 +12,7 @@ const Button = ({
   text,
   type = 'button',
   disabled = false,
-  className,
+  className = '',
   onClick,
 }: ButtonProps) => {
   return (

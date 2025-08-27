@@ -5,7 +5,7 @@ import { Mode } from '../types/Constants';
 interface TodoFormProps {
   mode: Mode;
   initialTitle?: string;
-  onSubmit: (title: string) => void;
+  onSubmit: (value: string) => void;
   onCancel?: () => void;
 }
 

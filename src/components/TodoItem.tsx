@@ -3,49 +3,54 @@ import type { Todo } from '../types/Todo';
 import TodoItemView from './TodoItemView';
 import useUser from '../hooks/useUser';
 import TodoItemEdit from './TodoItemEdit';
-import type { Direction } from '../types/Constants';
+import useTodos from '../hooks/useTodos';
+import { Action } from '../types/Constants';
+import { localDate } from '../utils/utils';
 
 interface TodoItemProps {
   item: Todo;
   index: number;
   total: number;
-  onEdit: (item: Todo) => void;
-  onDelete: () => void;
-  onMove: (dir: Direction) => void;
 }
-const TodoItem = ({
-  item,
-  index,
-  total,
-  onEdit,
-  onDelete,
-  onMove,
-}: TodoItemProps) => {
+const TodoItem = ({ item, index, total }: TodoItemProps) => {
   const [isEdited, setIsEdited] = useState<boolean>(false);
   const { user } = useUser();
+  const { dispatch } = useTodos();
 
   const hasRight = user.name === item.userName;
 
-  function handleTitleChanged(title: string) {
-    onEdit({ ...item, title });
-    setIsEdited(false);
-  }
+  const handleComplete = () => {
+    dispatch({
+      type: Action.EDIT,
+      payload: { ...item, completed: !item.completed },
+    });
+  };
 
-  function handleCheckedChanged() {
-    onEdit({ ...item, completed: !item.completed });
-  }
+  const handleDelete = () =>
+    dispatch({ type: Action.DELETE, payload: item.uuid });
+
+  const handleMoveUp = () =>
+    dispatch({ type: Action.MOVE_UP, payload: item.uuid });
+
+  const handleMoveDown = () =>
+    dispatch({ type: Action.MOVE_DOWN, payload: item.uuid });
+
+  const handleSubmit = (title: string) => {
+    dispatch({ type: Action.EDIT, payload: { ...item, title } });
+    setIsEdited(false);
+  };
 
   return (
     <li className={`todo-item ${hasRight ? 'todo-item--editable' : ''} `}>
       <span className='todo-item__meta'>
-        {item.userName} | {new Date(item.date).toLocaleDateString('sv-SE')}
+        {item.userName} | {localDate(item.date)}
       </span>
       <div className='todo-item__body'>
         {isEdited ? (
           <TodoItemEdit
             item={item}
-            onCheck={handleCheckedChanged}
-            onSubmit={handleTitleChanged}
+            onComplete={handleComplete}
+            onSubmit={handleSubmit}
             onCancel={() => setIsEdited(false)}
           />
         ) : (
@@ -54,10 +59,11 @@ const TodoItem = ({
             index={index}
             total={total}
             editable={hasRight}
-            onCheck={handleCheckedChanged}
+            onComplete={handleComplete}
             onEdit={() => setIsEdited(true)}
-            onDelete={onDelete}
-            onMove={onMove}
+            onDelete={handleDelete}
+            onMoveUp={handleMoveUp}
+            onMoveDown={handleMoveDown}
           />
         )}
       </div>

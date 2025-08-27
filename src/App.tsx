@@ -1,12 +1,15 @@
 import Nav from './components/Nav';
 import TodoApp from './components/TodoApp';
+import { TodoProvider } from './contexts/TodoContext';
 import { UserProvider } from './contexts/UserContext';
 
 function App() {
   return (
     <UserProvider>
       <Nav />
-      <TodoApp />
+      <TodoProvider>
+        <TodoApp />
+      </TodoProvider>
     </UserProvider>
   );
 }

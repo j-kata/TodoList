@@ -1,4 +1,3 @@
-import { Direction } from '../types/Constants';
 import type { Todo } from '../types/Todo';
 import Button from './Button';
 import Checkbox from './Checkbox';
@@ -8,10 +7,11 @@ interface TodoItemViewProps {
   editable: boolean;
   index: number;
   total: number;
-  onCheck: () => void;
+  onComplete: () => void;
   onEdit: () => void;
   onDelete: () => void;
-  onMove: (dir: Direction) => void;
+  onMoveUp: () => void;
+  onMoveDown: () => void;
 }
 
 const TodoItemView = ({
@@ -19,20 +19,20 @@ const TodoItemView = ({
   editable,
   index,
   total,
-  onCheck,
+  onComplete,
   onEdit,
   onDelete,
-  onMove,
+  onMoveDown,
+  onMoveUp,
 }: TodoItemViewProps) => {
   const checkId = `${item.uuid}_completed`;
   return (
     <>
       <Checkbox
-        name='completed'
         id={checkId}
         checked={item.completed}
         disabled={!editable}
-        onChange={onCheck}
+        onChange={onComplete}
       />
       <label htmlFor={checkId}>{item.title}</label>
       <div className='btn-group'>
@@ -46,12 +46,12 @@ const TodoItemView = ({
           <Button
             icon='arrow_upward'
             disabled={index === 0}
-            onClick={() => onMove(Direction.UP)}
+            onClick={onMoveUp}
           />
           <Button
             icon='arrow_downward'
             disabled={index === total - 1}
-            onClick={() => onMove(Direction.DOWN)}
+            onClick={onMoveDown}
           />
         </>
       </div>

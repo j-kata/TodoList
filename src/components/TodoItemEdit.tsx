@@ -5,24 +5,22 @@ import TodoForm from './TodoForm';
 
 interface TodoItemEditProps {
   item: Todo;
-  onCheck: () => void;
-  onSubmit: (title: string) => void;
+  onComplete: () => void;
+  onSubmit: (value: string) => void;
   onCancel: () => void;
 }
 const TodoItemEdit = ({
   item,
-  onCheck,
+  onComplete,
   onSubmit,
   onCancel,
 }: TodoItemEditProps) => {
   return (
     <>
       <Checkbox
-        name='completed'
         id={`${item.uuid}_completed`}
         checked={item.completed}
-        disabled={false}
-        onChange={onCheck}
+        onChange={onComplete}
       />
       <TodoForm
         mode={Mode.EDIT}

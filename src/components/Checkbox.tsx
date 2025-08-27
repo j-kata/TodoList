@@ -1,16 +1,20 @@
 interface CheckboxProps {
   id: string;
-  name: string;
   checked: boolean;
-  disabled: boolean;
+  disabled?: boolean;
   onChange: () => void;
 }
 
-const Checkbox = ({ id, name, checked, disabled, onChange }: CheckboxProps) => {
+const Checkbox = ({
+  id,
+  checked,
+  disabled = false,
+  onChange,
+}: CheckboxProps) => {
   return (
     <input
       type='checkbox'
-      name={name}
+      name='completed'
       id={id}
       checked={checked}
       disabled={disabled}
