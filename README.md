@@ -1,69 +1,58 @@
-# React + TypeScript + Vite
+Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple todo application built with React + TypeScript.
+The app supports multiple users (mock), sorting, editing, and persisting todos in localStorage.
 
-Currently, two official plugins are available:
+Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+➕ Add new todos (linked to a username).
 
-## Expanding the ESLint configuration
+✏️ Edit todo titles.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+✅ Mark todos as completed.
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+❌ Delete todos.
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+🔼🔽 Move todos up and down the list (when sorting mode is None).
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+📅 Sort todos by date (ASC/DESC).
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+👤 Sort todos by username (ASC/DESC).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+↔️ Switch between sorting and manual order.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+💾 Persist todos in localStorage (state is restored on reload).
+
+Architecture
+
+TodoApp – top-level component, renders the form, navigation, and list.
+
+TodoForm – handles input for adding and editing todos.
+
+TodoNav – sorting controls.
+
+TodoList – renders the todo collection.
+
+TodoItem – represents a single todo, split into:
+
+TodoItemView – read-only view.
+
+TodoItemEdit – edit mode with inline form.
+
+useTodos – custom hook with reducer (CRUD, move, persistence, sort state).
+
+useUser – mock hook for a "logged-in" user.
+
+useStorage - custom hook for interaction with localStorage
+
+utils/ – helper functions for sorting, moving, creating todos, and formatting dates.
+
+State Management
+
+The reducer (in useTodos) manages CRUD operations, moving todos, and syncing with localStorage.
+
+Sorting state (sortMode, sortDir) is kept separately from the todos, and sorting is applied when rendering.
+
+When a todo is moved manually, the current sorted list is captured, and sorting switches to None to preserve manual order.
+
+Todos are automatically saved and restored from localStorage.
