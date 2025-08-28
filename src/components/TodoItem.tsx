@@ -5,14 +5,15 @@ import useUser from '../hooks/useUser';
 import TodoItemEdit from './TodoItemEdit';
 import useTodos from '../hooks/useTodos';
 import { Action } from '../types/Constants';
-import { localDate } from '../utils/utils';
+import { localDate } from '../utils/todos';
 
 interface TodoItemProps {
   item: Todo;
   index: number;
   total: number;
+  onMove: () => void;
 }
-const TodoItem = ({ item, index, total }: TodoItemProps) => {
+const TodoItem = ({ item, index, total, onMove }: TodoItemProps) => {
   const [isEdited, setIsEdited] = useState<boolean>(false);
   const { user } = useUser();
   const { dispatch } = useTodos();
@@ -29,11 +30,15 @@ const TodoItem = ({ item, index, total }: TodoItemProps) => {
   const handleDelete = () =>
     dispatch({ type: Action.DELETE, payload: item.uuid });
 
-  const handleMoveUp = () =>
+  const handleMoveUp = () => {
+    onMove();
     dispatch({ type: Action.MOVE_UP, payload: item.uuid });
+  };
 
-  const handleMoveDown = () =>
+  const handleMoveDown = () => {
+    onMove();
     dispatch({ type: Action.MOVE_DOWN, payload: item.uuid });
+  };
 
   const handleSubmit = (title: string) => {
     dispatch({ type: Action.EDIT, payload: { ...item, title } });

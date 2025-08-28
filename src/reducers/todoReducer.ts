@@ -1,6 +1,6 @@
-import { Action } from '../types/Constants';
+import { Action, SortMode, SortDir } from '../types/Constants';
 import type { Todo } from '../types/Todo';
-import { swapElements } from '../utils/utils';
+import { moveDownTodo, moveUpTodo } from '../utils/todos';
 
 type ActionType =
   | {
@@ -22,33 +22,59 @@ type ActionType =
   | {
       type: typeof Action.MOVE_DOWN;
       payload: string;
+    }
+  | {
+      type: typeof Action.SORT;
+      payload: { mode: SortMode; dir?: SortDir };
+    }
+  | {
+      type: typeof Action.SAVE_AND_UNSORT;
+      payload: Todo[];
     };
 
-const todoReducer = (todos: Todo[], { type, payload }: ActionType) => {
+type State = {
+  todos: Todo[];
+  sortMode: SortMode;
+  sortDir: SortDir;
+};
+
+const todoReducer = (state: State, { type, payload }: ActionType): State => {
+  const { todos } = state;
   switch (type) {
     case Action.ADD: {
-      return [payload, ...todos];
+      return { ...state, todos: [payload, ...todos] };
     }
     case Action.EDIT: {
-      return todos.map((todo) => (todo.uuid === payload.uuid ? payload : todo));
+      return {
+        ...state,
+        todos: todos.map((todo) =>
+          todo.uuid === payload.uuid ? payload : todo
+        ),
+      };
     }
     case Action.DELETE: {
-      return todos.filter((todo) => todo.uuid !== payload);
+      return { ...state, todos: todos.filter((todo) => todo.uuid !== payload) };
     }
     case Action.MOVE_UP: {
-      const index = todos.findIndex((item) => item.uuid == payload);
-      return index === 0 ? todos : swapElements(todos, index - 1, index);
+      return { ...state, todos: moveUpTodo(todos, payload) };
     }
     case Action.MOVE_DOWN: {
-      const index = todos.findIndex((item) => item.uuid == payload);
-      return index === todos.length - 1
-        ? todos
-        : swapElements(todos, index + 1, index);
+      return { ...state, todos: moveDownTodo(todos, payload) };
+    }
+    case Action.SORT: {
+      return {
+        ...state,
+        sortDir: payload.dir ?? SortDir.ASC,
+        sortMode: payload.mode,
+      };
+    }
+    case Action.SAVE_AND_UNSORT: {
+      return { ...state, sortMode: SortMode.NONE, todos: [...payload] };
     }
     default: {
-      return todos;
+      return state;
     }
   }
 };
 
-export { type ActionType, todoReducer };
+export { type ActionType, type State, todoReducer };

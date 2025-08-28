@@ -1,0 +1,32 @@
+.todo-nav {
+  display: flex;
+  justify-content: end;
+  border-bottom: 2px solid var(--primary-color-light);
+}
+
+.todo-nav .btn {
+  color: var(--secondary-color);
+}
+
+.todo-nav .btn.ASC,
+.todo-nav .btn.DESC {
+  color: var(--primary-color);
+}
+
+.todo-nav .btn::after {
+  content: '';
+  width: 5px;
+}
+
+.todo-nav .btn.ASC::after {
+  content: '↑';
+}
+
+.todo-nav .btn.DESC::after {
+  content: '↓';
+}
+
+.todo-nav .btn:hover {
+  color: var(--primary-color);
+  box-shadow: none;
+}
