@@ -1,4 +1,4 @@
-import { createContext, useReducer, type ReactNode } from 'react';
+import { createContext, useEffect, useReducer, type ReactNode } from 'react';
 import {
   todoReducer,
   type ActionType,
@@ -7,6 +7,7 @@ import {
 import { todos as data } from '../data/todos';
 import type { Todo } from '../types/Todo';
 import { SortDir, SortMode } from '../types/Constants';
+import { useStorage } from '../hooks/useStorage';
 
 type TodoContextType = {
   todos: Todo[];
@@ -16,6 +17,7 @@ type TodoContextType = {
 };
 
 const TodoContext = createContext<TodoContextType | null>(null);
+const STORAGE_KEY = 'todoStore';
 
 interface TodoProviderProps {
   children: ReactNode;
@@ -28,7 +30,12 @@ const initialState: State = {
 };
 
 const TodoProvider = ({ children }: TodoProviderProps) => {
-  const [state, dispatch] = useReducer(todoReducer, initialState);
+  const { storedValue, saveToStorage } = useStorage(STORAGE_KEY, initialState);
+  const [state, dispatch] = useReducer(todoReducer, storedValue);
+
+  useEffect(() => {
+    saveToStorage(state);
+  }, [state]);
 
   const { todos, sortDir, sortMode } = state;
   return (
